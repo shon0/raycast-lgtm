@@ -1,0 +1,29 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "lgtm",
+  "title": "LGTM",
+  "description": "Preview a random LGTMoon favorite, then paste or copy it",
+  "icon": "lgtm.png",
+  "author": "shon0",
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "index",
+      "title": "Random LGTM Image",
+      "description": "Show a random LGTMoon favorite and paste or copy it as Markdown",
+      "mode": "view"
+    }
+  ],
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop"
+  },
+  "dependencies": {
+    "@raycast/api": "^2.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}
