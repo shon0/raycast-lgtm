@@ -12,6 +12,12 @@
       "title": "Random LGTM Image",
       "description": "Show a random LGTMoon favorite and paste or copy it as Markdown",
       "mode": "view"
+    },
+    {
+      "name": "browse",
+      "title": "Browse LGTM Images",
+      "description": "Browse all LGTMoon favorites and paste or copy one as Markdown",
+      "mode": "view"
     }
   ],
   "scripts": {
