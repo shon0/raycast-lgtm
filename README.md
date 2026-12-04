@@ -35,7 +35,7 @@
 
 ## 始め方
 
-macOS と Google Chrome、Node.js が必要です。
+macOS と Google Chrome、Node.js が必要です。Claude Code では clone したあとに `/setup-lgtm` を実行すると、そのあとの手順を順に進められます。
 
 1. clone して依存を入れる
    ```bash
