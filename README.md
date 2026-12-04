@@ -57,7 +57,21 @@ macOS と Google Chrome、Node.js が必要です。Claude Code では clone し
 
    Import Extension はビルドせず、選んだフォルダにあるビルド済みのファイルを取り込むだけなので、リポジトリの直下ではなく `dist` を選びます。
 
-お気に入りを足したら、もう一度 `npm run import-favorites` を実行します。拡張機能は起動するたびに `lgtmoon.json` を読むので、ビルドし直す必要はありません。
+## お気に入りを更新する
+
+LGTMoon のお気に入りは Chrome の `Local Storage` に保存されています。LGTMoon でお気に入りを足したら、次のコマンドで `lgtmoon.json` に写します。
+
+```bash
+npm run import-favorites
+```
+
+- Chrome のすべてのプロファイルからお気に入りを読みます。移転前の lgtmoon.herokuapp.com のお気に入りも読みます
+- `lgtmoon.json` にまだない画像だけを、一覧の先頭に足します。終わると、書き込んだファイルのパスと件数、追加の数が出ます
+- 拡張機能は起動するたびに `lgtmoon.json` を読むので、ビルドし直す必要はありません
+
+Chrome の `Local Storage` からお気に入りが消えても残せるように、`lgtmoon.json` からは項目を消しません。そのため、LGTMoon でお気に入りを外しても、拡張機能には出たままです。出さないようにするには、`lgtmoon.json` からその画像の項目を手で消します。
+
+Claude Code では `/update-lgtmoon` でもお気に入りを足せます。このスキルは、足したあとに消えた項目がないかも確かめます。
 
 ## データの場所を変える
 
@@ -72,7 +86,3 @@ macOS と Google Chrome、Node.js が必要です。Claude Code では clone し
 お気に入りを別のリポジトリで管理したいときは、`dataPath` をそのファイルに書き換えます。`dataPath` はビルドするときに拡張機能に埋め込まれるので、書き換えたら `npm run build` と Import Extension をやり直します。パスは絶対パスで書きます。先頭の `~/` はホームディレクトリとして読みます。
 
 `lgtm.config.json` と `lgtmoon.json` はコミットされません。
-
-## Claude Code で更新する
-
-Claude Code では `/update-lgtmoon` でお気に入りを足せます。このスキルは、足したあとに消えた項目がないかも確かめます。
