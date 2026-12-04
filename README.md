@@ -1,6 +1,6 @@
 # raycast-lgtm
 
-LGTMoon（https://lgtmoon.dev）でお気に入りにした画像を選んで、Markdown として貼る Raycast の拡張機能です。
+[LGTMoon](https://lgtmoon.dev)でお気に入りにした画像を選んで、Markdown として貼る Raycast の拡張機能です。
 
 貼るのは `![LGTM](画像の URL)` という Markdown です。
 
