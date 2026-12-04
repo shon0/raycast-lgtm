@@ -21,8 +21,11 @@
     }
   ],
   "scripts": {
+    "prebuild": "node scripts/ensure-config.js",
     "build": "ray build",
-    "dev": "ray develop"
+    "predev": "node scripts/ensure-config.js",
+    "dev": "ray develop",
+    "import-favorites": "python3 -I scripts/read_lgtmoon.py | python3 -I scripts/update.py"
   },
   "dependencies": {
     "@raycast/api": "^2.8.2"

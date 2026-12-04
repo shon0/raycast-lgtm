@@ -1,8 +1,11 @@
 import { Action, ActionPanel, Detail, Grid, Icon } from "@raycast/api";
-import { ImageActions, toMarkdown, urls } from "./images";
+import { ErrorView, ImageActions, toMarkdown, useFavorites } from "./images";
 import RandomImage from "./index";
 
 export default function Command() {
+  const favorites = useFavorites();
+  if ("error" in favorites) return <ErrorView error={favorites.error} />;
+  const { urls } = favorites;
   return (
     <Grid columns={5} searchBarPlaceholder="Search by image number">
       {urls.map((url) => (

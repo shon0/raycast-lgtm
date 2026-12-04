@@ -1,3 +1,7 @@
 node_modules
 raycast-env.d.ts
 dist
+lgtm.config.json
+lgtmoon.json
+__pycache__/
+.DS_Store
