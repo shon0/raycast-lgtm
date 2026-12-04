@@ -28,12 +28,19 @@ function merge(old, add) {
 assert.deepStrictEqual(merge([{ url: "a" }], [{ url: "b" }, { url: "a" }]), [{ url: "b" }, { url: "a" }]);
 assert.deepStrictEqual(merge([], [{ url: "b" }, { url: "b" }]), [{ url: "b" }]);
 
-if (require.main === module) {
-  const add = JSON.parse(fs.readFileSync(0, "utf8"));
+// Raycast の Import LGTMoon Favorites からも呼ぶ。拡張機能は lgtm.config.json を読めないので、file は呼ぶ側が渡す
+function addToFile(file, add) {
   for (const item of add) assert(String(item?.url ?? "").startsWith("https://"), `url がない要素: ${JSON.stringify(item)}`);
-  const file = target();
   const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : [];
   const merged = merge(old, add);
   fs.writeFileSync(file, JSON.stringify(merged, null, 2) + "\n");
-  console.log(`${file}: ${old.length} 件 → ${merged.length} 件（追加 ${merged.length - old.length}）`);
+  return { before: old.length, after: merged.length };
+}
+
+module.exports = { addToFile };
+
+if (require.main === module) {
+  const file = target();
+  const { before, after } = addToFile(file, JSON.parse(fs.readFileSync(0, "utf8")));
+  console.log(`${file}: ${before} 件 → ${after} 件（追加 ${after - before}）`);
 }

@@ -151,7 +151,8 @@ function* favorites(leveldb) {
   }
 }
 
-function main() {
+// Raycast の Import LGTMoon Favorites からも呼ぶ
+function readFavorites() {
   const items = new Map();
   for (const profile of fs.readdirSync(CHROME)) {
     const dir = path.join(CHROME, profile, "Local Storage/leveldb");
@@ -159,7 +160,9 @@ function main() {
     for (const item of favorites(dir)) if (!items.has(item.url)) items.set(item.url, item);
   }
   assert(items.size, "Chrome に LGTMoon のお気に入りが見つからない");
-  console.log(JSON.stringify([...items.values()]));
+  return [...items.values()];
 }
 
-main();
+module.exports = { readFavorites };
+
+if (require.main === module) console.log(JSON.stringify(readFavorites()));

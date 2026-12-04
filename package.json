@@ -18,6 +18,12 @@
       "title": "Browse LGTM Images",
       "description": "Browse all LGTMoon favorites and paste or copy one as Markdown",
       "mode": "view"
+    },
+    {
+      "name": "import",
+      "title": "Import LGTMoon Favorites",
+      "description": "Add new LGTMoon favorites from Chrome to the data file",
+      "mode": "no-view"
     }
   ],
   "scripts": {

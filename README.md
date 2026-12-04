@@ -33,6 +33,10 @@
 | ⌘R | 別の画像を選び直す。今の画像は選ばない |
 | ⌘O | 画像をブラウザで開く |
 
+### Import LGTMoon Favorites
+
+Chrome の LGTMoon のお気に入りを読んで、データのファイルに足します。`npm run import-favorites` と同じ処理です。画面は出さず、終わると足した数と全部の数を出します。
+
 ## 始め方
 
 macOS と Google Chrome、Node.js が必要です。Claude Code では clone したあとに `/setup-lgtm` を実行すると、そのあとの手順を順に進められます。
@@ -71,7 +75,7 @@ npm run import-favorites
 
 Chrome の `Local Storage` からお気に入りが消えても残せるように、`lgtmoon.json` からは項目を消しません。そのため、LGTMoon でお気に入りを外しても、拡張機能には出たままです。出さないようにするには、`lgtmoon.json` からその画像の項目を手で消します。
 
-Claude Code では `/update-lgtmoon` でもお気に入りを足せます。このスキルは、足したあとに消えた項目がないかも確かめます。
+Raycast の「Import LGTMoon Favorites」や、Claude Code の `/update-lgtmoon` でもお気に入りを足せます。`/update-lgtmoon` は、足したあとに消えた項目がないかも確かめます。
 
 ## データの場所を変える
 

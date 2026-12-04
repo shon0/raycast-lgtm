@@ -5,7 +5,7 @@ import { useState } from "react";
 // ビルドのときに取り込む。動いている拡張機能は clone した場所を知らないので、データの場所はここで決める
 import config from "../lgtm.config.json";
 
-const dataPath = config.dataPath.replace(/^~(?=\/)/, homedir());
+export const dataPath = config.dataPath.replace(/^~(?=\/)/, homedir());
 
 // データは起動のたびに読み、お気に入りを足したらビルドし直さなくても入るようにする
 function load(): { urls: string[] } | { error: string } {

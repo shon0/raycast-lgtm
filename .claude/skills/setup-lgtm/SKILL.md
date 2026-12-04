@@ -37,4 +37,4 @@ README の「始め方」を、利用者と一緒に上から進める。コマ�
    cmp dist/index.js ~/.config/raycast/extensions/lgtm/index.js
    ```
    違っていたら手順 5 をやり直してもらう。そのあと、Raycast で「Random LGTM Image」を開いて画像が出るかを、利用者に見てもらう
-7. 結果を報告する。お気に入りの件数、データのファイルのパス、取り込めたかを伝える。お気に入りを足すときは `npm run import-favorites` か `/update-lgtmoon` を使えばよく、ビルドし直さなくてよいことも伝える
+7. 結果を報告する。お気に入りの件数、データのファイルのパス、取り込めたかを伝える。お気に入りを足すときは Raycast の「Import LGTMoon Favorites」か、`npm run import-favorites`、`/update-lgtmoon` を使えばよく、ビルドし直さなくてよいことも伝える
