@@ -48,17 +48,20 @@ macOS と Google Chrome、Node.js が必要です。
    npm run import-favorites
    ```
    Chrome の `Local Storage` を読むだけで、Chrome 側には書き込みません。
-3. 拡張機能を Raycast に入れる
+3. 拡張機能をビルドする
    ```bash
-   npm run dev
+   npm run build
    ```
-   Raycast に入ったら Ctrl+C で止めてかまいません。止めたあとも拡張機能は残ります。
+   ビルドしたものは `dist/` にできます。
+4. Raycast で「Import Extension」を開き、`dist` フォルダを選ぶ
+
+   Import Extension はビルドせず、選んだフォルダにあるビルド済みのファイルを取り込むだけなので、リポジトリの直下ではなく `dist` を選びます。
 
 お気に入りを足したら、もう一度 `npm run import-favorites` を実行します。拡張機能は起動するたびに `lgtmoon.json` を読むので、ビルドし直す必要はありません。
 
 ## データの場所を変える
 
-最初に `npm run dev` か `npm run build` を実行すると、`lgtm.config.json` ができます。`dataPath` に書いたファイルを、拡張機能と `npm run import-favorites` の両方が読みます。既定の値はこのリポジトリの直下の `lgtmoon.json` です。
+最初に `npm run build` を実行すると、`lgtm.config.json` ができます。`dataPath` に書いたファイルを、拡張機能と `npm run import-favorites` の両方が読みます。既定の値はこのリポジトリの直下の `lgtmoon.json` です。
 
 ```json
 {
@@ -66,7 +69,7 @@ macOS と Google Chrome、Node.js が必要です。
 }
 ```
 
-お気に入りを別のリポジトリで管理したいときは、`dataPath` をそのファイルに書き換えて、`npm run dev` をやり直します。パスは絶対パスで書きます。先頭の `~/` はホームディレクトリとして読みます。
+お気に入りを別のリポジトリで管理したいときは、`dataPath` をそのファイルに書き換えます。`dataPath` はビルドするときに拡張機能に埋め込まれるので、書き換えたら `npm run build` と Import Extension をやり直します。パスは絶対パスで書きます。先頭の `~/` はホームディレクトリとして読みます。
 
 `lgtm.config.json` と `lgtmoon.json` はコミットされません。
 

@@ -22,7 +22,7 @@
   ],
   "scripts": {
     "prebuild": "node scripts/ensure-config.js",
-    "build": "ray build",
+    "build": "ray build -e dist -o dist",
     "predev": "node scripts/ensure-config.js",
     "dev": "ray develop",
     "import-favorites": "node scripts/read-lgtmoon.js | node scripts/update.js"
