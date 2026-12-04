@@ -25,7 +25,7 @@
     "build": "ray build",
     "predev": "node scripts/ensure-config.js",
     "dev": "ray develop",
-    "import-favorites": "python3 -I scripts/read_lgtmoon.py | python3 -I scripts/update.py"
+    "import-favorites": "node scripts/read-lgtmoon.js | node scripts/update.js"
   },
   "dependencies": {
     "@raycast/api": "^2.8.2"

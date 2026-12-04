@@ -35,7 +35,7 @@ LGTMoon（https://lgtmoon.dev）でお気に入りにした画像を選んで、
 
 ## 始め方
 
-macOS と Google Chrome、Node.js、python3 が必要です。
+macOS と Google Chrome、Node.js が必要です。
 
 1. clone して依存を入れる
    ```bash
